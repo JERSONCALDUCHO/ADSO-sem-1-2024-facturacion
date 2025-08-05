@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+
+<script>
+  function confirmacion_eliminar() {
+    var respuesta = confirm("¿Desea eliminar este vendedor?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
+<h2>{{ titulo }}</h2>   
+<table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">#Vendedor</th>
+        <th scope="col">Nombres</th>
+        <th scope="col">Apellidos</th>
+        <th scope="col">Tipo de documento</th>
+        <th scope="col">Numero documento</th>
+        <th scope="col">Numero telefonico</th>
+        <th scope="col">Corrreo electronico</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for vendedor in vendedores %}
+      <tr>
+        <th scope="row">{{vendedor.id}}</th>
+        <td>{{vendedor.nombres_vendedor}}</td>
+        <td>{{vendedor.apellidos_vendedor}}</td>
+        <td>{{vendedor.tipo_documento_vendedor}}</td>
+        <td>{{vendedor.num_documento_vendedor}}</td>
+        <td>{{vendedor.numero_vendedor}}</td>
+        <td>{{vendedor.email_vendedor}}</td>
+        <td>
+          <a href="{{ url_for('vendedores_bp.editar_vendedor', id=vendedor.id) }}">
+            <button type="button" class="btn btn-success">Editar</button>
+          </a>
+          <a href="{{ url_for('vendedores_bp.eliminar_vendedor', id=vendedor.id) }}" onclick='return confirmacion_eliminar()'>
+            <button type="button" class="btn btn-danger">Eliminar</button>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock contenido %}

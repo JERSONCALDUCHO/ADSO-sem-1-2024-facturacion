@@ -1,6 +1,28 @@
 {% extends 'layout.html' %}
 
 {% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Crear cliente?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
     <h2>{{ titulo }}</h2>   
     <form action="/formulario_cliente" method="post">
         <div class="form-row">
@@ -44,7 +66,7 @@
             <input type="date" class="form-control" id="nacimiento_cliente" name = "nacimiento_cliente">
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
       </form>  
   <script type="text/javascript">
         function validarNonmbreCliente() {
@@ -87,7 +109,7 @@
           }
         }
         function validarNumDocumentoCliente() {
-          let campoNumDocumentoCliente = document.getElementById("numero_Usuario");
+          let campoNumDocumentoCliente = document.getElementById("numero_cliente");
           let valorNumDocumentoCliente = campoNumDocumentoCliente.value;
           let errorNumDocumentoCliente = document.getElementById("errorNumDocumentoCliente");
           var expresionregular = new RegExp("[0-9]{8,11}")

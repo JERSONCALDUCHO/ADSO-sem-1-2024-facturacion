@@ -1,6 +1,28 @@
 {% extends 'layout.html' %}
 
 {% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Crear producto?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
     <h2>{{ titulo }}</h2>   
     <form action="/formulario_producto" method="post">
         <div class="form-row">
@@ -49,7 +71,7 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
       </form>  
       <script type="text/javascript">
         function validarCodigo() {

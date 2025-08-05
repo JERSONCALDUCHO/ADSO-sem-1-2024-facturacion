@@ -1,6 +1,29 @@
 {% extends 'layout.html' %}
 
 {% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+
+<script>
+  function confirmacion_eliminar() {
+    var respuesta = confirm("¿Desea eliminar esta factura?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
 <h2>{{ titulo }}</h2>   
 <table class="table">
     <thead class="thead-dark">
@@ -8,8 +31,8 @@
         <th scope="col">#</th>
         <th scope="col">Fecha y hora</th>
         <th scope="col">Datos cliente</th>
-        <th scope="col">Productos</th>
-        <th scope="col">Total</th>
+        <th scope="col">Datos vendedor</th>
+        <th scope="col">Informacion del producto</th>
         <th scope="col">Acciones</th>
       </tr>
     </thead>
@@ -18,12 +41,58 @@
       <tr>
         <th scope="row">{{factura.id}}</th>
         <td>{{factura.fecha_hora}}</td>
-        <td>{{factura.id_cliente}}</td>
-        <td>{{factura.id_producto}}</td>
-        <td></td>
         <td>
-          <button type="button" class="btn btn-success">Editar</button>
-          <button type="button" class="btn btn-danger">Borrar</button>
+          <p>
+            {{factura.fact_num_documento_cliente}}
+          </p>
+          <p>
+            {{factura.fact_email_cliente}}
+          </p>
+          <p>
+            {{factura.fact_numero_cliente}}
+          </p>
+          <p>
+            {{factura.fact_nombres_cliente}}
+          </p>
+          <p>
+            {{factura.fact_apellidos_cliente}}
+          </p>
+        </td>
+        <td>
+          <p>
+            {{factura.fact_num_documento_vendedor}}
+          </p>
+          <p>
+            {{factura.fact_email_vendedor}}
+          </p>
+          <p>
+            {{factura.fact_numero_vendedor}}
+          </p>
+          <p>
+            {{factura.fact_nombres_vendedor}}
+          </p>
+          <p>
+            {{factura.fact_apellidos_vendedor}}
+          </p>
+        </td>
+        <td>
+          <p>
+            {{factura.fact_producto}}
+          </p>
+          <p>
+            Precio unitario: {{factura.fact_producto_precio}}
+          </p>
+          <p>
+            Cantidad: {{factura.cantidad_producto}}
+          </p>
+          <p>
+            Total: {{factura.total}}
+          </p>
+        </td>
+        <td>
+          <a href="{{ url_for('facturas_bp.eliminar_factura', id=factura.id) }}" onclick='return confirmacion_eliminar()'>
+            <button type="button" class="btn btn-danger" onsubmit="">Eliminar</button>
+          </a>
         </td>
       </tr>
       {% endfor %}

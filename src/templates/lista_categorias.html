@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+
+<script>
+  function confirmacion_eliminar() {
+    var respuesta = confirm("Al eliminar esta categoria se eliminaran los productos relacionados, ¿eliminar igualmente?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
+<h2>{{ titulo }}</h2>   
+<table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">#Categoria</th>
+        <th scope="col">Nombre categoria</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for categoria in categorias %}
+      <tr>
+        <th scope="row">{{categoria.id}}</th>
+        <td>{{categoria.nombre_categoria}}</td>
+        <td>
+          <a href="{{ url_for('categorias_bp.editar_categoria', id=categoria.id) }}">
+            <button type="button" class="btn btn-success">Editar</button>
+          </a>
+          <a href="{{ url_for('categorias_bp.eliminar_categoria', id=categoria.id) }}" onclick='return confirmacion_eliminar()'>
+            <button type="button" class="btn btn-danger">Eliminar</button>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock contenido %}

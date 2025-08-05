@@ -1,67 +1,134 @@
 {% extends 'layout.html' %}
 
 {% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Crear factura?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
     <h2>{{ titulo }}</h2>   
     <form action="/formulario_factura" method="post">
       <table class="table">
-        <tbody>
-          <tr>
-            <td>Fecha y hora</td>
-            <td>Cliente</td>
-          </tr>
-          <tr>
-            <td><input type="datetime-local" class="form-control" id="fecha_hora" name="fecha_hora"></td>
-            <td>
-              <select id="producto" class="form-control" name="cliente">
-                <option selected>Seleccione el cliente</option>
-                {% for cliente in clientes %}
-                <option value="{{cliente.id}}">{{cliente.num_documento_cliente}}</option>
-                {% endfor %}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          <div class="d-inline-block">
+            <div class="d-inline-block">
+              <label for="fecha_hora">Fecha y hora</label>
+              <input type="datetime-local" class="form-control" id="fecha_hora" name="fecha_hora">
+            </div>
+            <div class="d-inline-block">
+              <label for="datos_cliente">Datos del cliente</label>
+              <input type="text" class="form-control" id="num_documento_cliente" name="fact_num_documento_cliente" placeholder="Numero de identificacion">
+              <input type="text" class="form-control" id="fact_nombres_cliente" name="fact_nombres_cliente" placeholder="Nombres">
+            </div>
+            <div class="d-inline-block">
+              <input type="text" class="form-control" id="fact_email_cliente" name="fact_email_cliente" placeholder="Correo electronico">
+              <input type="text" class="form-control" id="fact_numero_cliente" name="fact_numero_cliente" placeholder="Numero telefonico">
+              <input type="text" class="form-control" id="fact_apellidos_cliente" name="fact_apellidos_cliente" placeholder="Apellidos">
+            </div>
+          </div>
+          <div class="d-inline-block">
+            <div class="d-inline-block">
+              <label for="datos_vendedor">Datos del vendedor</label>
+              <input type="text" class="form-control" id="num_documento_vendedor" name="fact_num_documento_vendedor" placeholder="Numero de identificacion">
+              <input type="text" class="form-control" id="fact_nombres_vendedor" name="fact_nombres_vendedor" placeholder="Nombres">
+            </div>
+            <div class="d-inline-block">
+              <input type="text" class="form-control" id="fact_email_vendedor" name="fact_email_vendedor" placeholder="Correo electronico">
+              <input type="text" class="form-control" id="fact_numero_vendedor" name="fact_numero_vendedor" placeholder="Numero telefonico">
+              <input type="text" class="form-control" id="fact_apellidos_vendedor" name="fact_apellidos_vendedor" placeholder="Apellidos">
+            </div>
+          </div>
       <table class="table">
         <tbody>
           <tr>
-            <td><label for="producto">Producto</label></td>
+            <td><label for="descripcion">Producto</label></td>
+            <td><label for="fact_producto_precio">Precio unitario</label></td>
             <td><label for="cantidad_producto">Cantidad</label></td>
-            <td>Valor</td>
+            <td><label for="total">Total</label></td>
           </tr>
           <tr>
-            <td>
-              <select id="producto" class="form-control" name="producto">
-                <option selected>Seleccione el producto</option>
-                {% for producto in productos %}
-                <option value="{{producto.id}}">{{producto.descripcion}}</option>
-                {% endfor %}
-            </td>
-            <td><input type="float" class="form-control" id="cantidad" name="cantidad"></td>
-            <td>   </td>
-            <td><button type="submit" class="btn btn-primary">Eliminar</button></td>
+            <div>
+              <td><input type="text" id="descripcion" class="form-control" name="fact_producto"></td>
+              <td><input type="float" class="form-control" id="fact_producto_precio" name="fact_producto_precio" oninput="calcular_total()"></td>
+              <td><input type="float" class="form-control" id="cantidad_producto" name="cantidad_producto" oninput="calcular_total()"></td>
+              <td><input type="float" class="form-control" id="total" name="total" readonly></td>
+            </div>
           </tr> 
-          <tr>
-            <td>
-              <button type="submit" class="btn btn-primary">Añadir producto</button>
-            </td>
-          </tr>
-          <tr>
-            <td>  </td>
-            <td>Sub total</td>
-            <td>  </td>
-          </tr>
-          <tr>
-            <td>  </td>
-            <td>Iva</td>
-            <td>  </td>
-          </tr>
-          <tr>
-            <td>  </td>
-            <td>Total</td>
-            <td>  </td>
-          </tr>
         </tbody>
       </table>
-      <button type="submit" class="btn btn-primary">Guardar</button>
+      <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
     </form>  
+    <script>
+      $("#num_documento_cliente").change(function() {
+          value = $(this).val();
+          $.ajax({
+            type: "GET", 
+            url: "{{ url_for('clientes_bp.consultar_cliente_documento_identidad', num_documento_cliente=cliente.num_documento_cliente) }}"+ value,
+            data: $('#num_documento_cliente').val(),
+            contentType: "application/json",
+            dataType: 'json',
+            success: function(result) {
+              $('#fact_nombres_cliente').val(result.nombres_cliente);
+              $('#fact_apellidos_cliente').val(result.apellidos_cliente);
+              $('#fact_email_cliente').val(result.email_cliente);
+              console.log(result)
+              $('#fact_numero_cliente').val(result.numero_cliente);
+           }
+         });
+       });
+      $("#num_documento_vendedor").change(function() {
+          value = $(this).val();
+          $.ajax({
+            type: "GET", 
+            url: "{{ url_for('vendedores_bp.consultar_vendedor_documento_identidad', num_documento_vendedor=vendedor.num_documento_vendedor) }}"+ value,
+            data: $('#num_documento_vendedor').val(),
+            contentType: "application/json",
+            dataType: 'json',
+            success: function(result) {
+              $('#fact_nombres_vendedor').val(result.nombres_vendedor);
+              $('#fact_apellidos_vendedor').val(result.apellidos_vendedor);
+              $('#fact_email_vendedor').val(result.email_vendedor);
+              console.log(result)
+              $('#fact_numero_vendedor').val(result.numero_vendedor);
+           }
+         });
+       });
+      $("#descripcion").change(function() {
+          value = $(this).val();
+          $.ajax({
+            type: "GET", 
+            url: "{{ url_for('productos_bp.consultar_producto_descripcion', descripcion=producto.descripcion) }}"+ value,
+            data: $('#descripcion').val(),
+            contentType: "application/json",
+            dataType: 'json',
+            success: function(result) {
+              $('#fact_producto_precio').val(result.precio_unitario);
+              console.log(result)
+           }
+         });
+       });
+      function calcular_total() {
+        const fact_producto_precio = Number(document.getElementById("fact_producto_precio").value);
+        const cantidad_producto = Number(document.getElementById("cantidad_producto").value);
+        const total = fact_producto_precio * cantidad_producto;
+        document.getElementById("total").value = total;
+      }
+    </script>
+
 {% endblock contenido %}

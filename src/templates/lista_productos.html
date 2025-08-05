@@ -1,6 +1,29 @@
 {% extends 'layout.html' %}
 
 {% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+
+<script>
+  function confirmacion_eliminar() {
+    var respuesta = confirm("¿Desea eliminar este producto?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
 <h2>{{ titulo }}</h2>   
 <table class="table">
     <thead class="thead-dark">
@@ -22,10 +45,14 @@
         <td>{{producto.cantidad_inventario}}</td>
         <td>{{producto.precio_unitario}}</td>
         <td>{{producto.unidad_medida}}</td>
-        <td>{{producto.categoria}}</td>                     
+        <td>{{producto.categoria.nombre_categoria}}</td>                     
         <td>
-          <button type="button" class="btn btn-success">Editar</button>
-          <button type="button" class="btn btn-danger">Borrar</button>
+          <a href="{{ url_for('productos_bp.editar_producto', id=producto.id) }}">
+            <button type="button" class="btn btn-success">Editar</button>
+          </a>
+          <a href="{{ url_for('productos_bp.eliminar_producto', id=producto.id) }}" onclick='return confirmacion_eliminar()'>
+            <button type="button" class="btn btn-danger">Eliminar</button>
+          </a>
         </td>
       </tr> 
       {% endfor %}

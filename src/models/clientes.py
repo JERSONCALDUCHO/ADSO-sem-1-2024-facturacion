@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, Date, ForeignKey
 from src.models import session, Base
+from sqlalchemy.orm import sessionmaker, relationship
 
 class Clientes(Base):
     __tablename__ = "clientes"
@@ -29,3 +30,23 @@ class Clientes(Base):
     def traer_clientes():
         clientes = session.query(Clientes).all()
         return clientes
+
+    def as_dict(self):
+        return {c.name: getattr(self, c.name) for c in self.__table__.columns}
+    
+    def obtener_cliente_por_documento_identidad(num_documento_cliente):
+        cliente = session.query(Clientes).filter(Clientes.num_documento_cliente == num_documento_cliente).first()
+        print(cliente)
+        return cliente.as_dict()
+    
+    def eliminar_cliente(id):
+        cliente = session.query(Clientes).filter(Clientes.id == id).first()
+        session.delete(cliente)
+        session.commit()
+        return cliente
+    
+    def editar_cliente(id):
+        cliente = session.query(Clientes).filter(Clientes.id == id).first()
+        session.commit()
+        return cliente
+    

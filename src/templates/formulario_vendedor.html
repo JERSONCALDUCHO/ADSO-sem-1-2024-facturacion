@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Crear vendedor?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
+    <h2>{{ titulo }}</h2>   
+    <form action="/formulario_vendedor" method="post">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="nombres_vendedor">Nombres</label>
+            <input type="text" class="form-control" id="nombres_vendedor" name = "nombres_vendedor" placeholder="Ingrese los nombres"> 
+            <span class="alert alert-danger" role="alert" id="errorNombreVendedor" style="display: none;">Ingrese los nombres del vendedor</span>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="apellidos_vendedor">Apellidos</label>
+            <input type="text" class="form-control" id="apellidos_vendedor" name = "apellidos_vendedor" placeholder="Ingrese los apellidos"> 
+            <span class="alert alert-danger" role="alert" id="errorApellidoVendedor" style="display: none;">Ingrese los apellidos del vendedor</span>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="numero_vendedor">Numero de vendedor</label>
+            <input type="number" class="form-control" id="numero_vendedor" name = "numero_vendedor" placeholder="Ingrese el numero celular"> 
+            <span class="alert alert-danger" role="alert" id="errorNumeroVendedor" style="display: none;">Ingrese el numero telefonico del vendedor</span>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="email_vendedor">Correo electronico del vendedor</label>
+            <input type="text" class="form-control" id="email_vendedor" name = "email_vendedor" placeholder="Ingrese el correo electronico">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-md-4">
+            <label for="tipo_documento_vendedor">Tipo de documento</label>
+            <select id="tipo_documento_vendedor" name = "tipo_documento_vendedor" class="form-control">
+              <option selected>Por favor seleccione...</option>
+              <option value="CC">Cedula Ciudadania</option>
+              <option value="CE">Cedula Extranjeria</option>
+            </select>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="num_documento_vendedor">Numero de documento</label>
+            <input type="number" class="form-control" id="num_documento_vendedor" name = "num_documento_vendedor" placeholder="Ingrese el numero de documento (dato único)"> 
+            <span class="alert alert-danger" role="alert" id="errorNumDocumentoVendedor" style="display: none;">Ingrese el numero del documento</span>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="nacimiento_vendedor">Fecha de nacimiento</label>
+            <input type="date" class="form-control" id="nacimiento_vendedor" name = "nacimiento_vendedor">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
+      </form>  
+      <script type="text/javascript">
+        function validarNonmbreVendedor() {
+          let campoNombreVendedor = document.getElementById("nombres_vendedor");
+          let valorNombreVendedor = campoNombreVendedor.value;
+          let errorNombreVendedor = document.getElementById("errorNombreVendedor");
+          var expresionregular = new RegExp("[A-Z]{100}")
+          if (expresionregular.test(valorNonmbreVendedor)) {
+            console.log("Cumple");
+            errorNombreVendedor.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorNombreVendedor.style.display = 'block';
+          }
+        }
+        function validarApellidoVendedor() {
+          let campoApellidoVendedor = document.getElementById("apellidos_vendedor");
+          let valorApellidoVendedor = campoApellidoVendedor.value;
+          let errorApellidoVendedor = document.getElementById("errorApellidoVendedor");
+          var expresionregular = new RegExp("[A-Z]{100}")
+          if (expresionregular.test(valorApellidoVendedor)) {
+            console.log("Cumple");
+            errorApellidoVendedor.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorApellidoVendedor.style.display = 'block';
+          }
+        }
+        function validarNumerovendedor() {
+          let campoNumeroVendedor = document.getElementById("numero_vendedor");
+          let valorNumeroVendedor = campoNumeroVendedor.value;
+          let errorNumeroVendedor = document.getElementById("errorNumeroVendedor");
+          var expresionregular = new RegExp("[0-9]{1,11}")
+          if (expresionregular.test(valorNumeroVendedor)) {
+            console.log("Cumple");
+            errorNumeroVendedor.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorNumeroVendedor.style.display = 'block';
+          }
+        }
+        function validarNumDocumentoVendedor() {
+          let campoNumDocumentoVendedor = document.getElementById("numero_vendedor");
+          let valorNumDocumentoVendedor = campoNumDocumentoVendedor.value;
+          let errorNumDocumentoVendedor = document.getElementById("errorNumDocumentoVendedor");
+          var expresionregular = new RegExp("[0-9]{8,11}")
+          if (expresionregular.test(valorNumDocumentoVendedor)) {
+            console.log("Cumple");
+            errorNumDocumentoVendedor.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorNumDocumentoVendedor.style.display = 'block';
+          }
+        }
+  </script>
+{% endblock contenido %}

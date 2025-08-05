@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+{% with messages = get_flashed_messages() %}
+  
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success" role="alert">
+        {{message}}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+{% endwith %}
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Crear categoria?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
+    <h2>{{ titulo }}</h2>   
+    <form action="/formulario_categoria" method="post">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="nombre_categoria">Nombre de la categoria</label>
+            <input type="text" class="form-control" id="nombre_categoria" name = "nombre_categoria" placeholder="Ingrese el nombre de la categoria"> 
+            {% if errorNombreCategoria %}
+            <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: none;"> {{ errorNombreCategoria }} </span>
+            {% endif %}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
+    </form> 
+    <script type="text/javascript">
+        function validarNonmbreCategoria() {
+          let campoNombreCategoria = document.getElementById("nombre_categoria");
+          let valorNombreCategoria = campoNombreCategoria.value;
+          let errorNombreCategoria = document.getElementById("errorNombreCategoria");
+          var expresionregular = new RegExp("[A-Z]{100}")
+          if (expresionregular.test(valorNonmbreCategoria)) {
+            console.log("Cumple");
+            errorNombreCategoria.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorNombreCategoria.style.display = 'block';
+          }
+        }
+    </script>
+{% endblock contenido %}

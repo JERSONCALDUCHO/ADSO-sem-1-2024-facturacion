@@ -1,0 +1,49 @@
+<script>
+  function confirmacion() {
+    var respuesta = confirm("¿Realizar cambios?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>   
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+    <h2>{{ titulo }}</h2>   
+    <form action="/editar_categoria/{{categoria.id}}" method="post">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="nombre_categoria">Nombre de la categoria</label>
+            <input type="text" class="form-control" id="nombre_categoria" name = "nombre_categoria" value="{{categoria.nombre_categoria}}" placeholder="Ingrese el nombre de la categoria"> 
+            {% if errorNombreCategoria %}
+            <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: none;"> {{ errorNombreCategoria }} </span>
+            {% endif %}
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
+    </form> 
+    <script type="text/javascript">
+        function validarNonmbreCategoria() {
+          let campoNombreCategoria = document.getElementById("nombre_categoria");
+          let valorNombreCategoria = campoNombreCategoria.value;
+          let errorNombreCategoria = document.getElementById("errorNombreCategoria");
+          var expresionregular = new RegExp("[A-Z]{100}")
+          if (expresionregular.test(valorNonmbreCategoria)) {
+            console.log("Cumple");
+            errorNombreCategoria.style.display = 'none';
+          } else {
+            console.log("No cumple");
+            errorNombreCategoria.style.display = 'block';
+          }
+        }
+    </script>
