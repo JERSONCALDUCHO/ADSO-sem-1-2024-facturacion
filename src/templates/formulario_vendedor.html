@@ -13,18 +13,8 @@
   {% endif %}
 
 {% endwith %}
-<script>
-  function confirmacion() {
-    var respuesta = confirm("¿Crear vendedor?");
-    if (respuesta == true) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-</script>
-    <h2>{{ titulo }}</h2>   
-    <form action="/formulario_vendedor" method="post">
+<h2>{{ titulo }}</h2>   
+<form action="/formulario_vendedor" method="post">
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="nombres_vendedor">Nombres</label>
@@ -69,6 +59,14 @@
         <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
       </form>  
       <script type="text/javascript">
+        function confirmacion() {
+          var respuesta = confirm("¿Crear vendedor?");
+          if (respuesta == true) {
+            return true;
+          } else {
+            return false;
+          }
+        }
         function validarNonmbreVendedor() {
           let campoNombreVendedor = document.getElementById("nombres_vendedor");
           let valorNombreVendedor = campoNombreVendedor.value;

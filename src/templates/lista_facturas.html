@@ -33,7 +33,6 @@
         <th scope="col">Datos cliente</th>
         <th scope="col">Datos vendedor</th>
         <th scope="col">Informacion del producto</th>
-        <th scope="col">Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -88,11 +87,6 @@
           <p>
             Total: {{factura.total}}
           </p>
-        </td>
-        <td>
-          <a href="{{ url_for('facturas_bp.eliminar_factura', id=factura.id) }}" onclick='return confirmacion_eliminar()'>
-            <button type="button" class="btn btn-danger" onsubmit="">Eliminar</button>
-          </a>
         </td>
       </tr>
       {% endfor %}

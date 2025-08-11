@@ -23,21 +23,24 @@ class Productos(Base):
         self.id_categoria = id_categoria
 
     def crear_producto(producto):
-        producto = session.add(producto)
-        session.commit()
+        try:
+            producto = session.add(producto)
+            session.commit()
+        except:
+            session.rollback()
         return producto
 
     def traer_productos():
         productos = session.query(Productos).all()
         return productos
     
-    def traer_producto_por_descripcion(descripcion):
-        producto = session.query(Productos).filter(Productos.descripcion == descripcion).first()
-        return producto
-    
     def traer_producto_por_codigo(codigo):
         producto = session.query(Productos).filter(Productos.codigo == codigo).first()
         return producto 
+    
+    def traer_producto_por_descripcion(descripcion):
+        producto = session.query(Productos).filter(Productos.descripcion == descripcion).first()
+        return producto
     
     def eliminar_producto(id):
         producto = session.query(Productos).filter(Productos.id == id).first()

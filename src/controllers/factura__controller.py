@@ -57,13 +57,3 @@ class FacturasController(FlaskController):
             return render_template('lista_facturas.html', titulo='Ver factruas', facturas = facturas)
         except:
             return render_template('lista_facturas.html', titulo='Error en la base de datos')
-    
-    @facturas_bp.route("/eliminar_factura/<id>", methods=['GET'])
-    def eliminar_factura(id):
-        if request.method == 'GET':
-            try:
-                Facturas.eliminar_factura(id)
-            except:
-                return redirect(url_for('facturas_bp.lista_facturas'))
-            flash("Factura eliminada")
-        return redirect(url_for('facturas_bp.lista_facturas'))

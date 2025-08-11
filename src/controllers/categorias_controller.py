@@ -11,9 +11,15 @@ class CategoriasController(FlaskController):
     def formulario_categoria():
         if request.method == 'POST':
             nombre_categoria = request.form.get('nombre_categoria')
-            categoria = Categorias(nombre_categoria)
+            almacenar_categoria = Categorias(nombre_categoria)
+            categoria_repetida = Categorias.traer_categoria_por_nombre(nombre_categoria)
+            if categoria_repetida:
+                return render_template('formulario_categoria.html',
+                                       titulo='Crear categoria', 
+                                       errorNombreCategoria= "No se puede repetir el nombre de una categoria",
+                                       almacenar_categoria = almacenar_categoria)
             try:
-                Categorias.crear_categoria(categoria)
+                Categorias.crear_categoria(almacenar_categoria)
             except:
                 return render_template('formulario_categoria.html',titulo='Error')
             flash("Categoria creada")

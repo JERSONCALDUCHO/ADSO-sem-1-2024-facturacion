@@ -1,13 +1,3 @@
-<script>
-  function confirmacion() {
-    var respuesta = confirm("¿Realizar cambios?");
-    if (respuesta == true) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,14 +15,20 @@
           <div class="form-group col-md-6">
             <label for="nombre_categoria">Nombre de la categoria</label>
             <input type="text" class="form-control" id="nombre_categoria" name = "nombre_categoria" value="{{categoria.nombre_categoria}}" placeholder="Ingrese el nombre de la categoria"> 
-            {% if errorNombreCategoria %}
-            <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: none;"> {{ errorNombreCategoria }} </span>
-            {% endif %}
+            <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: none;"> Ingrese el nombre de la categoria </span>
           </div>
         </div>
         <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
     </form> 
-    <script type="text/javascript">
+<script type="text/javascript">
+  function confirmacion() {
+    var respuesta = confirm("¿Realizar cambios?");
+    if (respuesta == true) {
+      return true;
+    } else {
+      return false;
+    }
+  }
         function validarNonmbreCategoria() {
           let campoNombreCategoria = document.getElementById("nombre_categoria");
           let valorNombreCategoria = campoNombreCategoria.value;
@@ -46,4 +42,4 @@
             errorNombreCategoria.style.display = 'block';
           }
         }
-    </script>
+</script>

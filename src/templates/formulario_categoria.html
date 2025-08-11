@@ -13,30 +13,28 @@
   {% endif %}
 
 {% endwith %}
-<script>
-  function confirmacion() {
-    var respuesta = confirm("¿Crear categoria?");
-    if (respuesta == true) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-</script>
-    <h2>{{ titulo }}</h2>   
-    <form action="/formulario_categoria" method="post">
+<h2>{{ titulo }}</h2>   
+<form action="/formulario_categoria" method="post">
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="nombre_categoria">Nombre de la categoria</label>
-            <input type="text" class="form-control" id="nombre_categoria" name = "nombre_categoria" placeholder="Ingrese el nombre de la categoria"> 
+            <input type="text" class="form-control" id="nombre_categoria" name="nombre_categoria" {% if almacenar_categoria %} value="{{almacenar_categoria.nombre_categoria}}" {% endif %} placeholder="Ingrese el nombre de la categoria"> 
             {% if errorNombreCategoria %}
-            <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: none;"> {{ errorNombreCategoria }} </span>
+              <span class="alert alert-danger" role="alert" id="errorNombreCategoria" style="display: block;"> {{ errorNombreCategoria }} </span>
             {% endif %}
           </div>
         </div>
         <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
     </form> 
     <script type="text/javascript">
+      function confirmacion() {
+        var respuesta = confirm("¿Crear categoria?");
+        if (respuesta == true) {
+          return true;
+        } else {
+          return false;
+        }
+      }
         function validarNonmbreCategoria() {
           let campoNombreCategoria = document.getElementById("nombre_categoria");
           let valorNombreCategoria = campoNombreCategoria.value;

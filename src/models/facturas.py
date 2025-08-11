@@ -61,9 +61,3 @@ class Facturas(Base):
     def traer_facturas():
         facturas = session.query(Facturas).all()
         return facturas
-    
-    def eliminar_factura(id):
-        factura = session.query(Facturas).filter(Facturas.id == id).first()
-        session.delete(factura)
-        session.commit()
-        return factura

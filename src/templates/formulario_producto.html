@@ -13,42 +13,34 @@
   {% endif %}
 
 {% endwith %}
-<script>
-  function confirmacion() {
-    var respuesta = confirm("¿Crear producto?");
-    if (respuesta == true) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-</script>
-    <h2>{{ titulo }}</h2>   
+ 
+<h2>{{ titulo }}</h2>   
     <form action="/formulario_producto" method="post">
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="codigo">Codigo</label>  
             <input type="text" class="form-control" id="codigo" name="codigo" {% if producto_almacenar %} value="{{ producto_almacenar.codigo }}" {% endif %} placeholder="Ejemplo: AAA000000" onblur="validarCodigo()"> 
+            <span class="alert alert-danger" role="alert" id="errorCodigo" style="display: none;"> Condigo invalido </span>
             {% if errorCodigoProducto %}
-            <span class="alert alert-danger" role="alert" id="errorCodigo"> {{ errorCodigoProducto }}</span>
+              <span class="alert alert-danger" role="alert" id="errorCodigoProducto" style="display: block;"> {{ errorCodigoProducto }}</span>
             {% endif %}
           </div>
           <div class="form-group col-md-6">
             <label for="descripcion">Descripción</label>
             <input type="text" class="form-control" id="descripcion" name="descripcion" {% if producto_almacenar %} value="{{ producto_almacenar.descripcion }}" {% endif %} placeholder="Describa el producto (dato único)"> 
-            {% if errorProducto %}
-            <span class="alert alert-danger" role="alert" id="errorDescripcion"> {{ errorProducto }}</span>
+            {% if errorDescripcionProducto %}
+              <span class="alert alert-danger" role="alert" id="errorDescripcion"> {{ errorDescripcionProducto }}</span>
             {% endif %}
           </div>
           <div class="form-group col-md-6">
             <label for="cantidad_inventario">Cantidad Inventario</label>
-            <input type="number" class="form-control" id="cantidad_inventario" name="cantidad_inventario" {% if producto_almacenar %} value="{{ producto_almacenar.cantidad_inventario }}" {% endif %}> 
-            <span class="alert alert-danger" role="alert" id="errorCantidadProducto" style="display: none;">Ingrese la cantidad del producto</span>
+            <input type="number" class="form-control" id="cantidad_inventario" name="cantidad_inventario" {% if producto_almacenar %} value="{{ producto_almacenar.cantidad_inventario }}" {% endif %} placeholder="Ingrese la cantidad del producto"> 
+            <span class="alert alert-danger" role="alert" id="errorCantidadProducto" style="display: none;"> Ingrese la cantidad del producto </span>
           </div>
           <div class="form-group col-md-6">
             <label for="precio_unitario">Precio Unitario</label>
-            <input type="number" class="form-control" id="precio_unitario" name="precio_unitario" {% if producto_almacenar %} value="{{ producto_almacenar.precio_unitario }}" {% endif %}> 
-            <span class="alert alert-danger" role="alert" id="errorPrecio" style="display: none;">Ingrese el precio del producto</span>
+            <input type="number" class="form-control" id="precio_unitario" name="precio_unitario" {% if producto_almacenar %} value="{{ producto_almacenar.precio_unitario }}" {% endif %} placeholder="Ingrese el precio unitario"> 
+            <span class="alert alert-danger" role="alert" id="errorPrecio" style="display: none;"> Ingrese el precio del producto </span>
           </div>
         </div>
 
@@ -74,12 +66,20 @@
         <button type="submit" class="btn btn-primary" onclick='return confirmacion()'>Guardar</button>
       </form>  
       <script type="text/javascript">
+        function confirmacion() {
+          var respuesta = confirm("¿Crear producto?");
+          if (respuesta == true) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+
         function validarCodigo() {
           console.log("Inicio de la funcion")
           let campoCodigo = document.getElementById("codigo");
           let valorCodigo = campoCodigo.value;
           let errorCodigo = document.getElementById("errorCodigo");
-          console.log("Valor codigo escrito: " + valorCodigo)
           var expresionregular = new RegExp("[A-Z]{3}[0-9]{1,}")
           if (expresionregular.test(valorCodigo)) {
             console.log("Cumple");

@@ -16,8 +16,8 @@ class ProductosController(FlaskController):
             unidad_medida = request.form.get('unidad_medida')
             id_categoria = request.form.get('categoria')
             producto_almacenar = Productos(codigo,descripcion,cantidad_inventario,precio_unitario,unidad_medida,id_categoria)
-            producto_repetido = Productos.traer_producto_por_descripcion(descripcion)
             codigo_repetido = Productos.traer_producto_por_codigo(codigo)
+            descripcion_repetida = Productos.traer_producto_por_descripcion(descripcion)
             if codigo_repetido:
                 return render_template('formulario_producto.html'
                                    ,titulo='Crear un producto'
@@ -28,10 +28,10 @@ class ProductosController(FlaskController):
                 Productos.crear_producto(producto_almacenar)
             except:
                 return render_template('formulario_producto.html',titulo='Error al registrar en la base de datos', categorias = categorias)
-            if producto_repetido or codigo_repetido:
+            if descripcion_repetida:
                 return render_template('formulario_producto.html'
                                    ,titulo='Crear un producto'
-                                   ,errorProducto = "No se puede repetir la descripcion"
+                                   ,errorDescripcionProducto = "No se puede repetir la descripcion"
                                    ,categorias = categorias
                                    ,producto_almacenar = producto_almacenar)
             try:
